@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Career Guidance System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">AI Career Guidance System</p>
+                <h1>Answer 10 focused questions and get your best career matches.</h1>
+                <p class="hero-copy">The system combines machine learning with explainable career rules to recommend paths, skills, roadmaps, and project ideas.</p>
+            </div>
+            <div class="hero-panel" aria-label="System highlights">
+                <span>10 clear questions</span>
+                <span>15 career paths</span>
+                <span>Personal report</span>
+            </div>
+        </header>
+
+        <section class="quiz-layout">
+            <aside class="progress-card">
+                <span class="step-count">Question <strong id="currentStep">1</strong> of <strong id="totalSteps">10</strong></span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="stepHint">Tell us who the report is for.</p>
+            </aside>
+
+            <form id="quizForm" action="/predict_quiz" method="POST" novalidate>
+                <section class="step active" data-title="Tell us who the report is for.">
+                    <h2>1. What is your name?</h2>
+                    <p class="section-copy">This name appears on the final recommendation report.</p>
+                    <label for="name">Student name</label>
+                    <input id="name" type="text" name="name" placeholder="Enter your name" required>
+                    <div class="nav">
+                        <span></span>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Your stream gives the system academic context.">
+                    <h2>2. Which education stream are you from?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="radio" name="stream" value="Science" required><span>Science</span></label>
+                        <label><input type="radio" name="stream" value="Commerce"><span>Commerce</span></label>
+                        <label><input type="radio" name="stream" value="Arts"><span>Arts</span></label>
+                        <label><input type="radio" name="stream" value="Engineering"><span>Engineering</span></label>
+                        <label><input type="radio" name="stream" value="Management"><span>Management</span></label>
+                        <label><input type="radio" name="stream" value="Others"><span>Others</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Choose broad academic ranges.">
+                    <h2>3. How is your academic performance?</h2>
+                    <div class="field-group">
+                        <p class="field-label">10th percentage</p>
+                        <div class="options compact">
+                            <label><input type="radio" name="marks_10" value="65" required><span>Below 70</span></label>
+                            <label><input type="radio" name="marks_10" value="75"><span>70-80</span></label>
+                            <label><input type="radio" name="marks_10" value="85"><span>80-90</span></label>
+                            <label><input type="radio" name="marks_10" value="95"><span>90+</span></label>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <p class="field-label">12th percentage</p>
+                        <div class="options compact">
+                            <label><input type="radio" name="marks_12" value="65" required><span>Below 70</span></label>
+                            <label><input type="radio" name="marks_12" value="75"><span>70-80</span></label>
+                            <label><input type="radio" name="marks_12" value="85"><span>80-90</span></label>
+                            <label><input type="radio" name="marks_12" value="95"><span>90+</span></label>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <p class="field-label">Current CGPA</p>
+                        <div class="options compact">
+                            <label><input type="radio" name="cgpa" value="6.5" required><span>Below 7</span></label>
+                            <label><input type="radio" name="cgpa" value="7.5"><span>7-8</span></label>
+                            <label><input type="radio" name="cgpa" value="8.5"><span>8-9</span></label>
+                            <label><input type="radio" name="cgpa" value="9.5"><span>9-10</span></label>
+                        </div>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Pick the technical skills you can already use.">
+                    <h2>4. Which technical skills can you use?</h2>
+                    <p class="section-copy">Select every skill where you know the basics or have practiced it.</p>
+                    <div class="options choice-grid">
+                        <label><input type="checkbox" name="skills" value="Python" required><span>Python</span></label>
+                        <label><input type="checkbox" name="skills" value="Java"><span>Java</span></label>
+                        <label><input type="checkbox" name="skills" value="C++"><span>C++</span></label>
+                        <label><input type="checkbox" name="skills" value="JavaScript"><span>JavaScript</span></label>
+                        <label><input type="checkbox" name="skills" value="React"><span>React</span></label>
+                        <label><input type="checkbox" name="skills" value="SQL"><span>SQL</span></label>
+                        <label><input type="checkbox" name="skills" value="Excel"><span>Excel</span></label>
+                        <label><input type="checkbox" name="skills" value="Data Analysis"><span>Data Analysis</span></label>
+                        <label><input type="checkbox" name="skills" value="AI/ML"><span>AI / ML</span></label>
+                        <label><input type="checkbox" name="skills" value="Deep Learning"><span>Deep Learning</span></label>
+                        <label><input type="checkbox" name="skills" value="NLP"><span>NLP</span></label>
+                        <label><input type="checkbox" name="skills" value="Generative AI"><span>Generative AI</span></label>
+                        <label><input type="checkbox" name="skills" value="HTML/CSS"><span>HTML / CSS</span></label>
+                        <label><input type="checkbox" name="skills" value="UI/UX"><span>UI/UX</span></label>
+                        <label><input type="checkbox" name="skills" value="Figma"><span>Figma</span></label>
+                        <label><input type="checkbox" name="skills" value="Graphic Design"><span>Graphic Design</span></label>
+                        <label><input type="checkbox" name="skills" value="Cloud"><span>Cloud</span></label>
+                        <label><input type="checkbox" name="skills" value="DevOps"><span>DevOps</span></label>
+                        <label><input type="checkbox" name="skills" value="Linux"><span>Linux</span></label>
+                        <label><input type="checkbox" name="skills" value="Networking"><span>Networking</span></label>
+                        <label><input type="checkbox" name="skills" value="Cybersecurity"><span>Cybersecurity</span></label>
+                        <label><input type="checkbox" name="skills" value="Blockchain"><span>Blockchain</span></label>
+                        <label><input type="checkbox" name="skills" value="Prompt Engineering"><span>Prompt Engineering</span></label>
+                        <label><input type="checkbox" name="skills" value="Sustainability"><span>Sustainability</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Soft skills help explain how you work with people and problems.">
+                    <h2>5. Which personal strengths describe you?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="checkbox" name="soft_skills" value="Communication" required><span>Communication</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Leadership"><span>Leadership</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Creativity"><span>Creativity</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Problem Solving"><span>Problem Solving</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Teamwork"><span>Teamwork</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Critical Thinking"><span>Critical Thinking</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Adaptability"><span>Adaptability</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Time Management"><span>Time Management</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Research"><span>Research</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Decision Making"><span>Decision Making</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Negotiation"><span>Negotiation</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Public Speaking"><span>Public Speaking</span></label>
+                        <label><input type="checkbox" name="soft_skills" value="Design Thinking"><span>Design Thinking</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Interests reveal what keeps you motivated.">
+                    <h2>6. What kind of topics excite you most?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="checkbox" name="interests" value="Analytical" required><span>Solving data or logic problems</span></label>
+                        <label><input type="checkbox" name="interests" value="Creative"><span>Designing or creating content</span></label>
+                        <label><input type="checkbox" name="interests" value="Social"><span>Helping people or users</span></label>
+                        <label><input type="checkbox" name="interests" value="Enterprising"><span>Leading ideas or businesses</span></label>
+                        <label><input type="checkbox" name="interests" value="Technical"><span>Building technology systems</span></label>
+                        <label><input type="checkbox" name="interests" value="Organised"><span>Planning and managing details</span></label>
+                        <label><input type="checkbox" name="interests" value="Innovative"><span>Exploring new inventions</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Tools show your practical exposure.">
+                    <h2>7. Which tools or platforms have you used?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="checkbox" name="tools" value="Git" required><span>Git</span></label>
+                        <label><input type="checkbox" name="tools" value="Docker"><span>Docker</span></label>
+                        <label><input type="checkbox" name="tools" value="Kubernetes"><span>Kubernetes</span></label>
+                        <label><input type="checkbox" name="tools" value="AWS"><span>AWS</span></label>
+                        <label><input type="checkbox" name="tools" value="Azure"><span>Azure</span></label>
+                        <label><input type="checkbox" name="tools" value="GCP"><span>GCP</span></label>
+                        <label><input type="checkbox" name="tools" value="Power BI"><span>Power BI</span></label>
+                        <label><input type="checkbox" name="tools" value="Tableau"><span>Tableau</span></label>
+                        <label><input type="checkbox" name="tools" value="Figma"><span>Figma</span></label>
+                        <label><input type="checkbox" name="tools" value="Adobe"><span>Adobe</span></label>
+                        <label><input type="checkbox" name="tools" value="Google Analytics"><span>Google Analytics</span></label>
+                        <label><input type="checkbox" name="tools" value="Excel"><span>Excel</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Domain choices help tailor recommendations.">
+                    <h2>8. Which industries would you like to work in?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="checkbox" name="industries" value="Healthcare" required><span>Healthcare</span></label>
+                        <label><input type="checkbox" name="industries" value="Finance"><span>Finance</span></label>
+                        <label><input type="checkbox" name="industries" value="E-commerce"><span>E-commerce</span></label>
+                        <label><input type="checkbox" name="industries" value="Education"><span>Education</span></label>
+                        <label><input type="checkbox" name="industries" value="Media"><span>Media</span></label>
+                        <label><input type="checkbox" name="industries" value="Government"><span>Government</span></label>
+                        <label><input type="checkbox" name="industries" value="Manufacturing"><span>Manufacturing</span></label>
+                        <label><input type="checkbox" name="industries" value="Sustainability"><span>Sustainability</span></label>
+                        <label><input type="checkbox" name="industries" value="Startups"><span>Startups</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Your work style points toward suitable roles.">
+                    <h2>9. What type of work do you enjoy most?</h2>
+                    <div class="options choice-grid">
+                        <label><input type="radio" name="work_pref" value="Analyse" required><span>Analyse information and find insights</span></label>
+                        <label><input type="radio" name="work_pref" value="Create"><span>Create designs, content, or ideas</span></label>
+                        <label><input type="radio" name="work_pref" value="Manage"><span>Manage projects and decisions</span></label>
+                        <label><input type="radio" name="work_pref" value="Support"><span>Support systems or guide others</span></label>
+                        <label><input type="radio" name="work_pref" value="Build"><span>Build apps, tools, or infrastructure</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="button" class="next">Next</button>
+                    </div>
+                </section>
+
+                <section class="step" data-title="Final profile details improve the recommendation.">
+                    <h2>10. What best describes your learning and personality?</h2>
+                    <p class="field-label">Learning style</p>
+                    <div class="options choice-grid">
+                        <label><input type="radio" name="learning_style" value="Hands-on" required><span>Hands-on practice</span></label>
+                        <label><input type="radio" name="learning_style" value="Reading"><span>Reading and research</span></label>
+                        <label><input type="radio" name="learning_style" value="Group"><span>Group discussion</span></label>
+                        <label><input type="radio" name="learning_style" value="Self-paced"><span>Self-paced learning</span></label>
+                    </div>
+                    <p class="field-label">Math comfort</p>
+                    <div class="options compact">
+                        <label><input type="radio" name="math_level" value="High" required><span>High</span></label>
+                        <label><input type="radio" name="math_level" value="Medium"><span>Medium</span></label>
+                        <label><input type="radio" name="math_level" value="Low"><span>Low</span></label>
+                    </div>
+                    <p class="field-label">Preferred environment</p>
+                    <div class="options choice-grid">
+                        <label><input type="radio" name="env_pref" value="Startup" required><span>Startup</span></label>
+                        <label><input type="radio" name="env_pref" value="MNC"><span>MNC</span></label>
+                        <label><input type="radio" name="env_pref" value="Government"><span>Government</span></label>
+                        <label><input type="radio" name="env_pref" value="Freelance"><span>Freelance</span></label>
+                        <label><input type="radio" name="env_pref" value="Research"><span>Research</span></label>
+                    </div>
+                    <p class="field-label">Personality type</p>
+                    <div class="options choice-grid">
+                        <label><input type="radio" name="personality" value="Analytical" required><span>Analytical</span></label>
+                        <label><input type="radio" name="personality" value="Creative"><span>Creative</span></label>
+                        <label><input type="radio" name="personality" value="Leader"><span>Leader</span></label>
+                        <label><input type="radio" name="personality" value="Organiser"><span>Organiser</span></label>
+                        <label><input type="radio" name="personality" value="Innovator"><span>Innovator</span></label>
+                    </div>
+                    <div class="nav">
+                        <button type="button" class="prev">Back</button>
+                        <button type="submit" class="submit">Show Result</button>
+                    </div>
+                </section>
+            </form>
+        </section>
+
+        <footer>Developed by <strong> Upendra Seervi</strong></footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

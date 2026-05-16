@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Career Recommendations</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="result-hero">
+            <p class="eyebrow">Personal Career Report</p>
+            <h1>{{ name }}'s top career matches</h1>
+            <p class="hero-copy">These recommendations combine model probability, academic profile, skills, interests, and preference-based rules.</p>
+        </header>
+
+        <section class="summary-strip">
+            <div>
+                <span>Stream</span>
+                <strong>{{ summary.stream }}</strong>
+            </div>
+            <div>
+                <span>Interests</span>
+                <strong>{{ summary.interests }}</strong>
+            </div>
+            <div>
+                <span>Key skills</span>
+                <strong>{{ summary.skills }}</strong>
+            </div>
+            <div>
+                <span>Method</span>
+                <strong>{{ summary.model_status }}</strong>
+            </div>
+        </section>
+
+        <section class="cards result-grid">
+            {% for r in results %}
+            <article class="card result-card {% if loop.first %}top-card{% endif %}">
+                <div class="card-head">
+                    <div>
+                        <span class="rank">#{{ loop.index }}</span>
+                        <h2>{{ r.career }}</h2>
+                    </div>
+                    <strong class="score">{{ r.confidence }}%</strong>
+                </div>
+                <div class="bar" aria-hidden="true">
+                    <div class="bar-fill" style="width: {{ r.confidence }}%"></div>
+                </div>
+                <p class="desc">{{ r.desc }}</p>
+
+                <div class="detail-grid">
+                    <div>
+                        <h3>Why it matches</h3>
+                        <ul>
+                            {% for item in r.strengths %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Skills to build</h3>
+                        <ul>
+                            {% for item in r.next_skills %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Roadmap</h3>
+                        <ol>
+                            {% for item in r.roadmap %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                    <div>
+                        <h3>Project ideas</h3>
+                        <ul>
+                            {% for item in r.projects %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+
+        <div class="again">
+            <a href="/" class="btn">Try Another Profile</a>
+            <button type="button" class="btn secondary" onclick="window.print()">Print Report</button>
+        </div>
+
+        <footer>Developed by <strong>Upendra Seervi</strong></footer>
+    </main>
+</body>
+
+</html>
